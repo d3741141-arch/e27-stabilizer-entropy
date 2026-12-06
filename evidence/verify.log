@@ -1,0 +1,10 @@
+PASS: all 4,900 Pauli-twirl entries, 14 planes, complement signs, and occupation counts
+PASS: 64 one-body matrix units (3,136 compressed entries)
+PASS: 210 quartic coefficients; 7,350 rational inequalities; 210 equalities; 21 CB pair rows
+PASS: exact CB purity (1, 1, 1, 1, 1, 1, 1, 1) = 1
+PASS: exact CB purity (8, 7, 6, 5, 4, 3, 2, 1) = 473957/751689
+PASS: exact CB purity (7, 6, 5, 4, 3, 2, 1, 0) = 134539/214375
+PASS: exact CB purity (3, 3, 2, 2, 2, 1, 1, 0) = 71831/131072
+PASS: exact CB purity (1, 0, 0, 0, 0, 0, 0, 0) = 1
+Certificate SHA256: a7e06c9a31b14cb2a4902ed783570cd53148a7c4ae02e0d609c9fcfbc5cdb644
+All exact finite checks passed. Analytic proof and external Proposition 2 are separate obligations.

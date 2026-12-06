@@ -1,0 +1,17 @@
+64 one-body matrix-unit compressions exact PASS: Pi dGamma(H) Pi = Tr(H)/2 Pi
+k= [7, 6, 5, 4, 3, 2, 1, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [8, 7, 5, 3, 2, 1, 0, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 5, 3, 3, 3, 3, 2, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 4, 4, 4, 4, 4, 2, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [4, 4, 4, 4, 1, 1, 1, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: False
+k= [7, 6, 5, 4, 3, 2, 1, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [8, 7, 5, 3, 2, 1, 0, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 5, 3, 3, 3, 3, 2, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 4, 4, 4, 4, 4, 2, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [4, 4, 4, 4, 1, 1, 1, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: False
+k= [7, 6, 5, 4, 3, 2, 1, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [8, 7, 5, 3, 2, 1, 0, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 5, 3, 3, 3, 3, 2, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [6, 4, 4, 4, 4, 4, 2, 0] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: True
+k= [4, 4, 4, 4, 1, 1, 1, 1] 70 balanced kernel rows; 4900 scalar inequalities; exact L-O/physical identities PASS; odd positive: False
+ALL 15 exact complex cases PASS; 1050 balanced kernel rows; 73500 exact scalar inequalities; 12 nonzero odd terms
