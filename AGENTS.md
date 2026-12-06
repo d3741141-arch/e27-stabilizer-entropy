@@ -10,3 +10,5 @@ This repository accompanies a study of order-two nonlocal stabilizer entropy on 
 Run the verifier with Python 3.10 or newer and assertions enabled. Its finite checks are part of the overlap argument. The complex-unitary extension also uses the analytic compression proof and Proposition 2 of Sierant's arXiv:2609.13106v2. Keep the ambient dimension in all theorem summaries because embedding a state into larger registers enlarges its local unitary orbit.
 
 After manuscript edits, rebuild twice with pdfLaTeX and inspect the rendered pages. After changing a tracked input, rerun the relevant checks and regenerate the manifest. Commit completed changes and use an immutable commit link when citing a specific manuscript revision.
+
+Use Daegeon Kang with Project coordinator directly below the name, matching the M7 byline. State the independent human peer-review status explicitly.

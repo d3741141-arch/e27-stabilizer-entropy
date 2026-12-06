@@ -4,7 +4,9 @@
 
 For any pure bipartite state with at most three qubits on each side, the sorted computational-basis Schmidt representative minimizes order-two stabilizer Rényi entropy over all local unitaries. This includes full Schmidt rank eight in the balanced (3+3) qubit case. Arbitrary embeddings into larger registers remain open. This preprint contributes a special case of E27.
 
-The proof uses Proposition 2 of Sierant's preprint, a determinant-corrected compression inequality on the fourth exterior power of $\mathbb C^8$, and an overlap bound with a rational certificate. The result for rank-seven spectra overlaps earlier work. Independent human peer review and formal verification remain open. [Sierant, arXiv:2609.13106v2](https://arxiv.org/abs/2609.13106v2) · [Earlier rank-seven result](https://research.shunyaekam.com/papers/schmidt-rank-seven/)
+The proof uses Proposition 2 of Sierant's preprint, a determinant-corrected compression inequality on the fourth exterior power of $\mathbb C^8$, and an overlap bound with a rational certificate. The result for rank-seven spectra overlaps earlier work. This manuscript has not undergone independent human peer review. No formal verification is supplied. [Sierant, arXiv:2609.13106v2](https://arxiv.org/abs/2609.13106v2) · [Earlier rank-seven result](https://research.shunyaekam.com/papers/schmidt-rank-seven/)
+
+Version 0.3 updates the contributor byline and clarifies the review disclosure. The theorem, proof and certificate are identical to version 0.2.
 
 ## Reproduce the checks
 
