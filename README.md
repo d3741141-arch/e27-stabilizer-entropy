@@ -6,7 +6,7 @@ For any pure bipartite state with at most three qubits on each side, the sorted 
 
 The proof uses Proposition 2 of Sierant's preprint, a determinant-corrected compression inequality on the fourth exterior power of $\mathbb C^8$, and an overlap bound with a rational certificate. The result for rank-seven spectra overlaps earlier work. This manuscript has not undergone independent human peer review. No formal verification is supplied. [Sierant, arXiv:2609.13106v2](https://arxiv.org/abs/2609.13106v2) · [Earlier rank-seven result](https://research.shunyaekam.com/papers/schmidt-rank-seven/)
 
-Version 0.3 updates the contributor byline and clarifies the review disclosure. The theorem, proof and certificate are identical to version 0.2.
+Version 0.4 clarifies the ChatGPT and Codex contributions. Version 0.3 updated the byline and peer-review disclosure. The theorem, proof and certificate are identical to version 0.2.
 
 ## Reproduce the checks
 
@@ -29,4 +29,4 @@ Build the paper by running `pdflatex -halt-on-error manuscript.tex` twice in `pa
 
 ## Contributions
 
-Daegeon Kang coordinated the project and requested verification and review. Codex assisted with early research and verification. ChatGPT developed subsequent mathematical arguments, drafted the manuscript, and implemented checks.
+Daegeon Kang coordinated the project and requested verification and review. ChatGPT developed the initial three-qubit proof argument, later refined the proof and exact verification code, and drafted the manuscript. Codex audited the initial proof, developed related partial results and exact checks, and reviewed and revised the manuscript.
