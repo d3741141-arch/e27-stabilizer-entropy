@@ -5,14 +5,14 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Computational-basis optimality of nonlocal stabilizer entropy for two three-qubit registers},pdfauthor={Daegeon Kang}}
 \usepackage{fancyhdr}
-\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Nonlocal stabilizer entropy}\fancyhead[R]{\small Preprint v0.2}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Nonlocal stabilizer entropy}\fancyhead[R]{\small Preprint v0.3}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Tr}{\operatorname{Tr}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\F}{\mathbb F_2}\newcommand{\C}{\mathbb C}\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\wfour}{\Lambda^4}\newcommand{\cf}{c_{\mathrm F}}\newcommand{\MNL}{\mathcal M_{\mathrm{NL}}}\newcommand{\Pcal}{\mathcal P}\newcommand{\Ical}{\mathcal I}
 
 \newcommand{\bra}[1]{\langle #1\rvert}
 \title{Computational-basis optimality of nonlocal stabilizer\\entropy for two three-qubit registers}
-\author{Daegeon Kang\\\small Project coordination; see the contribution statement}
-\date{6 December 2026 \quad\textit{Preprint v0.2}}
+\author{Daegeon Kang\\{\small Project coordinator}}
+\date{6 December 2026 \quad\textit{Preprint v0.3}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -167,7 +167,7 @@ For positive definite $N$ the exact gap additionally contains $384(L-O)$ from \e
 \paragraph{Limitations.} A rank-eight state in a larger local Hilbert space can be rotated into additional modes by its local unitaries. The Hodge map on $\Lambda^4\C^d$ no longer maps degree four to itself for $d>8$. Our occupation-shift and compression arguments do not establish the conjecture for arbitrary such embeddings, or for higher ranks or higher R\'enyi indices. We leave all those questions open. These cases remain part of the broader question in E27 \cite{oqp}.
 
 \section*{Reproducibility and contributions}
-Daegeon Kang coordinated the project and requested verification and review. Codex assisted with early research and verification. ChatGPT developed subsequent mathematical arguments, drafted the manuscript, and implemented checks. Independent human peer review and formal verification remain open.
+Daegeon Kang coordinated the project and requested verification and review. Codex assisted with early research and verification. ChatGPT developed subsequent mathematical arguments, drafted the manuscript, and implemented checks. This manuscript has not undergone independent human peer review. No formal verification is supplied.
 
 The source package includes the 210 rational dual certificates and a verifier. With Python 3.10 or newer, run \texttt{python checks/verify.py} to reconstruct the coefficients and check all inequalities and equalities in \eqref{eq:dual}. The script also reconstructs the Pauli projector, checks 64 one-body matrix units, and evaluates five CB purities directly. For amplitudes proportional to $(8,7,6,5,4,3,2,1)$, the purity is $473957/751689$. The supplementary regression code checks 15 complex full-rank examples in exact arithmetic.
 
