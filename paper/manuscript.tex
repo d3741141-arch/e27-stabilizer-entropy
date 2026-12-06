@@ -1,0 +1,185 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Computational-basis optimality of nonlocal stabilizer entropy for two three-qubit registers},pdfauthor={Daegeon Kang}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Nonlocal stabilizer entropy}\fancyhead[R]{\small Preprint v0.2}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\HS}{\mathrm{HS}}\newcommand{\F}{\mathbb F_2}\newcommand{\C}{\mathbb C}\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\wfour}{\Lambda^4}\newcommand{\cf}{c_{\mathrm F}}\newcommand{\MNL}{\mathcal M_{\mathrm{NL}}}\newcommand{\Pcal}{\mathcal P}\newcommand{\Ical}{\mathcal I}
+
+\newcommand{\bra}[1]{\langle #1\rvert}
+\title{Computational-basis optimality of nonlocal stabilizer\\entropy for two three-qubit registers}
+\author{Daegeon Kang\\\small Project coordination; see the contribution statement}
+\date{6 December 2026 \quad\textit{Preprint v0.2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a proof of computational-basis optimality for the nonlocal stabilizer R\'enyi entropy of order two on bipartite pure states with three qubits per party, including full Schmidt rank eight. Starting from Sierant's single-unitary and antisymmetric-sector reduction, we obtain a determinant-corrected bound for the fourth exterior-power compression. The argument uses an inequality for a centered Hermitian compression and the antiunitary Hodge map in eight dimensions. A linear overlap bound follows from basis-independent three-particle occupation sums and a finite family of 210 exact rational dual certificates. A spectral shift extends the overlap bound to full rank. The two bounds give the desired comparison for all complex local unitaries. The result relies on the reduced purity identity in Sierant's preprint and is computer-assisted at the coefficient-verification step. Arbitrary embeddings of Schmidt rank seven or eight in larger qubit registers remain open.
+\end{abstract}
+
+\section{Introduction and statement}
+Stabilizer R\'enyi entropy (SRE) measures nonstabilizerness using Pauli expectation values \cite{leone}. Its minimum over local unitary transformations isolates a quantity invariant under local changes of basis \cite{qian}. Connections between that minimum and a sorted Schmidt reference state have been studied in \cite{liu,torre,franchini}. Sierant's Conjecture 1 \cite{sierant} gives the computational-basis (CB) optimality question for order two; his Theorems 1 and 2 establish dyadic-staircase spectra and Schmidt rank at most six. A subsequent research note directed by Singh \cite{singh} reports the rank-seven case on two three-qubit registers, as well as other restricted spectral classes. The present result extends this local-dimension case to full Schmidt rank eight by a determinant-corrected compression bound.
+
+For a normalized pure state of $m$ qubits set
+\begin{equation}
+ \Pcal(\psi)=2^{-m}\sum_{P\in\{I,X,Y,Z\}^{\otimes m}}\langle\psi|P|\psi\rangle^4,\qquad
+ \mathcal M_2(\psi)=-\log_2\Pcal(\psi).
+\end{equation}
+For two three-qubit registers let $\mu_0\ge\cdots\ge\mu_7\ge0$, $\sum_i\mu_i^2=1$, and $\ket{\psi_{\mathrm{CB}}}=\sum_{i=0}^7\mu_i\ket{i}_A\ket{i}_B$, with binary labels in increasing order.
+\begin{theorem}[Main result, finite exact certificate]
+\label{thm:main}
+For every such spectrum and every $U,V\in U(8)$,
+\begin{equation}\label{eq:main}
+ \mathcal M_2((U\otimes V)\ket{\psi_{\mathrm{CB}}})\ge \mathcal M_2(\psi_{\mathrm{CB}}).
+\end{equation}
+The same holds when both local registers have at most three qubits. With $p_i=\mu_i^2$ and $\mathcal A$ the fourteen affine planes (four-element subsets of $\F^3$ with XOR zero), the maximum purity for the balanced case is
+\begin{align}\label{eq:formula}
+ \Pcal_{\max}={}&7\Big(\sum_{i=0}^7 p_i^2\Big)^2-6\sum_{i=0}^7p_i^4
+ +168\sum_{F\in\mathcal A}\prod_{i\in F}p_i
+ +1344\prod_{i=0}^7\mu_i.
+\end{align}
+The minimum SRE is $-\log_2\Pcal_{\max}$.
+\end{theorem}
+The determinant term in \eqref{eq:formula} vanishes for spectra of rank at most seven.
+
+\section{Reduction and the exterior-power projector}
+\label{sec:reduction}
+Write $M=\operatorname{diag}(\mu_0,\ldots,\mu_7)$ and $N=UMU^\dagger$. Define the diagonal-unitary functional (using $d=8$ and the Hermitian local Pauli strings $\mathcal P_3$)
+\begin{equation}
+ G(N)=d^{-2}\sum_{P,Q\in\mathcal P_3}[\Tr(PNQN)]^4.
+\end{equation}
+Sierant's Lemma 1 and Corollary 1 \cite[Sec.~III.C, Eqs.~(19)--(27)]{sierant} reduce the physical problem to showing $G(N)\le G(M)$. For clarity, the transpose in the expectation for the bipartite Schmidt state can be absorbed by conjugating one unitary and relabeling Pauli strings up to signs. In the relabeled problem the traces have the form $\Tr(a_Pb_Q)$ for Hermitian matrices $a_P=M^{1/2}U^\dagger PUM^{1/2}$ and $b_Q=M^{1/2}V^\dagger QVM^{1/2}$. The fourth-power sum is an inner product of $\sum_P a_P^{\otimes4}$ and $\sum_Q b_Q^{\otimes4}$; Cauchy--Schwarz bounds it by the geometric mean of the two diagonal-unitary sums. Thus the comparison must hold separately for every complex $U$, and does not restrict the original local unitaries to be identical.
+
+Use the normalized increasing wedges $e_F$ in $\wfour\C^8$ and the projector
+\begin{equation}\label{eq:Pi}
+ \Pi=\frac1{64}\sum_{P\in\mathcal P_3}\wfour(P).
+\end{equation}
+For a two-dimensional linear subspace $L\subset\F^3$, there are two complementary affine planes $F,F^c$ parallel to $L$. The seven vectors $v_L=(e_F+e_{F^c})/\sqrt2$ form an orthonormal basis of $\operatorname{ran}\Pi$. This is the $d=8$ instance of \cite[Eqs.~(38)--(39), Appendix C.1]{sierant}. The diagonal Pauli average selects the zero-XOR wedges. A translation reverses the order of a pair according to the leading bit of the XOR of its labels. Every nonzero difference occurs twice among the pairs of a plane, so the sorting permutation is even. The remaining translation average is the equal superposition of complementary parallel planes. The attached checker independently enumerates the complete $70\times70$ Pauli average.
+
+For a Hermitian $N$ let
+\begin{equation}\label{eq:QC}
+ Q(N)=\|\Pi\wfour(N)\Pi\|_{\HS}^2,\qquad \cf(N)=\Tr[\Pi\wfour(N)].
+\end{equation}
+The external input for the physical comparison is Sierant's Proposition 2 \cite[Eq.~(42), p.~9 and Eq.~(B85), p.~28]{sierant}:
+\begin{equation}\label{eq:prop2}
+ G(N)=\Ical(\mu)+384Q(N)+144\cf(N^2)-D(N),
+ \qquad D(N)\ge0,\quad D(M)=0,
+\end{equation}
+where $\Ical(\mu)=7(\sum_i\mu_i^4)^2-6\sum_i\mu_i^8$. Its assumptions do not impose a rank restriction. We invoke this exact identity rather than reprove its symmetric and mixed sector sum-of-squares derivations. The rest of our proof establishes the required bounds on the two quantities in \eqref{eq:QC}.
+
+\section{A centered compression inequality}
+\begin{lemma}\label{lem:hyper}
+Let $P=P^2=P^\dagger$ be an orthogonal projection on a finite-dimensional complex Hilbert space and $T=T^\dagger$ satisfy $PTP=0$. Then
+\begin{equation}\label{eq:hyper}
+ \|(I-P)\cosh(T)P\|_{\HS}^2\ \ge\ \|P\sinh(T)P\|_{\HS}^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In an eigenbasis of $T$, put $t_i=T_{ii}$, $z_{ij}=|P_{ij}|^2$, and $f(t)=\sinh(t)/t$ with $f(0)=1$. Projection and centering give $z_{ij}=z_{ji}\ge0$, $\sum_jz_{ij}=P_{ii}$ and $\sum_j z_{ij}t_j=0$. Expanding the Hilbert--Schmidt squares using these relations yields
+\begin{align}
+ \|P\sinh(T)P\|_{\HS}^2&=-\frac12\sum_{ij}z_{ij}t_it_j(f(t_i)-f(t_j))^2,\\
+ \|(I-P)\cosh(T)P\|_{\HS}^2&=\frac12\sum_{ij}z_{ij}(\cosh t_i-\cosh t_j)^2.
+\end{align}
+Indeed, the cross term of the first expansion is $\sum_{ij}z_{ij}\sinh t_i\sinh t_j$, and the two diagonal terms vanish by centering. The second follows from $P^2=P$.
+
+It remains to show $(\cosh x-\cosh y)^2+xy(f(x)-f(y))^2\ge0$ for real $x,y$. This is immediate for $xy\ge0$. Otherwise, by evenness set $a=\max(|x|,|y|)\ge b=\min(|x|,|y|)>0$. The function $f$ increases on $[0,\infty)$, by differentiating (the derivative numerator is $t\cosh t-\sinh t$, increasing from zero). Moreover,
+\begin{align}
+ \cosh a-\cosh b-a(f(a)-f(b))
+ &=e^{-a}-e^{-b}+(a-b)\frac{\sinh b}{b}\ge0.
+\end{align}
+The last step uses $\sinh b/b\ge e^{-b}$ and $1-e^{-(a-b)}\le a-b$. Hence $\sqrt{ab}\,|f(a)-f(b)|\le\cosh a-\cosh b$. Squaring and summing with weights $z_{ij}/2$ proves \eqref{eq:hyper}.
+\end{proof}
+
+\section{Determinant-corrected compression in dimension eight}
+\begin{proposition}\label{prop:compression}
+For every positive semidefinite $N$ on $\C^8$,
+\begin{equation}\label{eq:compression}
+ Q(N)\le \tfrac12\cf(N^2)+\tfrac72\det N.
+\end{equation}
+Equality holds at every computational diagonal $N$.
+\end{proposition}
+\begin{proof}
+First suppose $N>0$. Let $J$ be the antiunitary Hodge map on the fourth exterior power, given on the coordinate wedges by $Je_F=(-1)^{\sum_{i\in F}i-6}e_{F^c}$ with conjugation of coefficients. It satisfies $J^2=I$. For a zero-XOR four-set the sum of the indices is even, so $Jv_L=v_L$ and $J\Pi J^{-1}=\Pi$. Write $d\Gamma(H)$ for the sum of the one-body actions of $H$ in the four exterior slots. Pauli averaging, or its direct action on the seven vectors $v_L$, gives
+\begin{equation}\label{eq:onebody}
+ \Pi d\Gamma(H)\Pi=\tfrac12\Tr(H)\Pi.
+\end{equation}
+To see this by averaging, $\wfour(P)$ fixes the range of $\Pi$ pointwise for every Pauli $P$. Conjugation of $d\Gamma(H)$ by $\wfour(P)$ replaces $H$ by $PHP^\dagger$. The average of $PHP^\dagger$ is $\Tr(H)I/8$ (Pauli orthogonality), and $d\Gamma(I)=4I$. This proves \eqref{eq:onebody}.
+
+Set $\Delta=\det N$ and
+\begin{equation}
+ T=d\Gamma(\log N)-\tfrac12\log\Delta\, I,\qquad A=\wfour(N).
+\end{equation}
+By \eqref{eq:onebody}, $\Pi T\Pi=0$ and $A=\sqrt\Delta\,e^T$. In an orthonormal eigenbasis of $N$, $J$ maps each eigenwedge to its complementary eigenwedge up to a unit phase. This follows from $J\wfour(U)=\overline{\det U}\,\wfour(U)J$ for unitary $U$. Hence $A_J:=JAJ^{-1}=\Delta A^{-1}$. Define $B=(A+A_J)/2=\sqrt\Delta\cosh T$ and $C=(A-A_J)/2=\sqrt\Delta\sinh T$. Lemma \ref{lem:hyper} gives
+\begin{equation}
+ L:=\|(I-\Pi)B\Pi\|_{\HS}^2\ \ge\ O:=\|\Pi C\Pi\|_{\HS}^2.
+\end{equation}
+In the $J$-fixed basis of the range of $\Pi$, the compressed $B$ is real symmetric and the compressed $C$ purely imaginary Hermitian. Their real Hilbert--Schmidt inner product is zero. Consequently
+\begin{align}
+ Q(N)&=\|\Pi B\Pi\|_{\HS}^2+O
+       =\Tr(\Pi B^2)-L+O\\
+     &=\tfrac12\cf(N^2)+\tfrac72\Delta-L+O.
+ \label{eq:gap}
+\end{align}
+In the final line we used $AA_J=\Delta I$, $\Tr(\Pi)=7$, $A^2=\wfour(N^2)$, and the reality of the trace $\Tr(\Pi A^2)$ under antiunitary conjugation. Thus \eqref{eq:compression} holds. For a computational diagonal $N$, $B$ has equal eigenvalues on complementary plane pairs and preserves their sums, while $C$ sends those sums into their differences. In that case $L=O=0$. For singular $N$ apply the inequality and equality statement to $N+\varepsilon I$ and use the polynomial continuity of all quantities in \eqref{eq:compression} as $\varepsilon\downarrow0$.
+\end{proof}
+The determinant correction is essential: the rank-seven bound $Q\le \cf(N^2)/2$ does not hold for full rank, as is already apparent at $N=I$.
+
+\section{The linear overlap and exact certificates}
+\begin{proposition}\label{prop:overlap}
+If $K\succeq0$ on $\C^8$ and $K_0$ is diagonal with its eigenvalues in nonincreasing order, then $\cf(K)\le \cf(K_0)$.
+\end{proposition}
+\begin{proof}
+Let $u_0,\ldots,u_7$ be an orthonormal eigenbasis and write $u_A$ for its increasing normalized wedges. Set $x_A=2\|\Pi u_A\|^2$. For any triple $T$ in this frame, $\sum_{A\supset T}x_A=1$. Here is the reason for basis independence. The $k$-particle occupation matrix of $\Pi$ is defined by exterior contraction over $4-k$ spectator modes, with a coordinate wedge contributing one to each occupied $k$-subset. Off-diagonal terms $\ket{e_F}\bra{e_{F^c}}$ have no common spectator for $k<4$ and vanish under that contraction. For $k=1,2,3$ the diagonal occupation counts are respectively $7,3,1$ among the fourteen planes, with weight $1/2$ each. Hence the occupation matrices are $\tfrac72 I$, $\tfrac32 I$ and $\tfrac12 I$ on their respective exterior spaces. They are covariant under unitary basis changes; equivalently the sum of the occupied-subset expectations in any orthonormal frame has the stated constant value. This also shows that the triple condition holds for arbitrary complex frames. Hodge invariance gives $x_A=x_{A^c}$.
+
+First take $K$ of rank at most seven, choosing $u_7$ as a null eigenvector and $V_7=\{0,\ldots,6\}$. For each triple $T\subset V_7$ put $y_T=x_{V_7\setminus T}$. These variables obey
+\begin{equation}\label{eq:rows}
+ y_T\ge0,\qquad \sum_{T\supset p}y_T=1\quad(p\subset V_7,\ |p|=2).
+\end{equation}
+Indeed the complementary four-sets $T\cup\{7\}$ enumerate the four-sets containing $p\cup\{7\}$. The coordinate vector $y^0$ is the indicator that $V_7\setminus T$ has XOR zero. It obeys the same equations. With eigenvalues $t_0\ge\cdots\ge t_6\ge t_7=0$, one has
+\begin{equation}\label{eq:linear}
+ 2\cf(K)=\sum_{T\subset V_7,\ |T|=3}y_T\prod_{i\in V_7\setminus T}t_i.
+\end{equation}
+Introduce nonnegative gaps $h_j=t_{j-1}-t_j$ for $1\le j\le7$, so $t_i=\sum_{j=i+1}^7h_j$. Expansion of \eqref{eq:linear} has $\binom{10}{4}=210$ possible quartic monomials, indexed by sorted multisets $J$ of four labels in $\{1,\ldots,7\}$. Let $w_J(T)$ be the coefficient of $\prod_{j\in J}h_j$ in $\prod_{i\in V_7\setminus T}(\sum_{j=i+1}^7h_j)$.
+
+The deposited file \texttt{checks/dual\_certificates.json} gives a vector $z_J\in\mathbb Q^{21}$ for each monomial, satisfying
+\begin{align}\label{eq:dual}
+ \sum_{p\subset T,\ |p|=2}z_J(p)&\ge w_J(T)\quad\text{for every triple }T,\\
+ \sum_{|p|=2}z_J(p)&=\sum_{|T|=3}w_J(T)y^0_T.\nonumber
+\end{align}
+Both sides are exact rationals. The pair multipliers may have either sign because \eqref{eq:rows} are equalities. Multiplying the inequalities in \eqref{eq:dual} by $y_T$ and summing shows $\sum_T w_J(T)y_T\le\sum_T w_J(T)y^0_T$. Summing over the nonnegative monomials proves the desired comparison for rank at most seven. This finite certificate is an essential part of the proof, not a test of finitely many spectra. The independent checker reconstructs each coefficient by polynomial multiplication and verifies all 7,350 inequalities and 210 equalities using the Python standard library alone. A related coefficient method appears in the earlier rank-seven result \cite{singh}.
+
+For full rank let $a$ be the smallest eigenvalue of $K$ and $R=K-aI$. Then $R\succeq0$ has rank at most seven. From the occupation matrices above, or by expanding $\prod_{i\in A}(a+r_i)$ in its eigenframe, where $r_i$ are the eigenvalues of $R$, we obtain
+\begin{equation}\label{eq:shift}
+ \cf(K)=7a^4+\tfrac72a^3e_1(R)+\tfrac32a^2e_2(R)+\tfrac12a e_3(R)+\cf(R).
+\end{equation}
+Here $e_j(R)$ is the $j$th elementary symmetric polynomial of the eigenvalues. All terms but the last are invariant on the unitary orbit. Applying the rank-seven comparison to $R$ and its sorted coordinate diagonal proves the full-rank statement. The proof uses only necessary occupation constraints, not a claim that every feasible $y$ is physically realized.
+\end{proof}
+
+\section{Proof of the physical result and scope}
+Apply Proposition \ref{prop:overlap} to $N^2$ and its sorted diagonal $M^2$. Proposition \ref{prop:compression} and equality at $M$ show
+\begin{align}
+ G(M)-G(N)&\ge336\,[\cf(M^2)-\cf(N^2)]+D(N)\ge0.
+\end{align}
+For positive definite $N$ the exact gap additionally contains $384(L-O)$ from \eqref{eq:gap}; the determinant cancels on the orbit. The preceding inequality also holds at singular $N$ by the already established propositions. Section \ref{sec:reduction} implies \eqref{eq:main}, and substitution of the equality into \eqref{eq:prop2}, with $\cf(M^2)=\frac12\sum_{F\in\mathcal A}\prod_{i\in F}\mu_i^2$, gives \eqref{eq:formula}. To cover local registers of sizes at most three, append local $\ket0$ stabilizer qubits up to three on each side, taking the added bits to be the high-order bits. Stabilizer purity is multiplicative on tensor products, and the purity of each added $\ket0$ is one. Every original pair of local unitaries extends to a pair on the padded registers. The balanced comparison against the sorted padded CB state therefore implies the original one. This proves Theorem \ref{thm:main}.
+
+\paragraph{Limitations.} A rank-eight state in a larger local Hilbert space can be rotated into additional modes by its local unitaries. The Hodge map on $\Lambda^4\C^d$ no longer maps degree four to itself for $d>8$. Our occupation-shift and compression arguments do not establish the conjecture for arbitrary such embeddings, or for higher ranks or higher R\'enyi indices. We leave all those questions open. These cases remain part of the broader question in E27 \cite{oqp}.
+
+\section*{Reproducibility and contributions}
+Daegeon Kang coordinated the project and requested verification and review. Codex assisted with early research and verification. ChatGPT developed subsequent mathematical arguments, drafted the manuscript, and implemented checks. Independent human peer review and formal verification remain open.
+
+The source package includes the 210 rational dual certificates and a verifier. With Python 3.10 or newer, run \texttt{python checks/verify.py} to reconstruct the coefficients and check all inequalities and equalities in \eqref{eq:dual}. The script also reconstructs the Pauli projector, checks 64 one-body matrix units, and evaluates five CB purities directly. For amplitudes proportional to $(8,7,6,5,4,3,2,1)$, the purity is $473957/751689$. The supplementary regression code checks 15 complex full-rank examples in exact arithmetic.
+
+\clearpage
+\begin{thebibliography}{9}\small
+\bibitem{leone} L. Leone, S. F. E. Oliviero and A. Hamma, Stabilizer R\'enyi entropy, \textit{Phys. Rev. Lett.} \textbf{128}, 050402 (2022). \href{https://arxiv.org/pdf/2106.12587v5}{arXiv:2106.12587v5}.
+\bibitem{qian} D. Qian and J. Wang, Quantum non-local nonstabilizerness, \textit{Phys. Rev. A} \textbf{111}, 052443 (2025). \href{https://arxiv.org/pdf/2502.06393v4}{arXiv:2502.06393v4}.
+\bibitem{liu} L.-Y.-N. Liu and J. Cui, Nonlocal nonstabilizerness for slightly entangled quantum many-body states (2026). \href{https://arxiv.org/pdf/2607.10714v2}{arXiv:2607.10714v2}.
+\bibitem{torre} G. Torre, F. Franchini and S. M. Giampaolo, Non-local magic from the entanglement spectrum (2026). \href{https://arxiv.org/pdf/2607.07808v2}{arXiv:2607.07808v2}.
+\bibitem{franchini} F. Franchini and S. M. Giampaolo, Schmidt-gauge non-local magic: representation, optimality, and mathematical properties (2026). \href{https://arxiv.org/pdf/2608.02745v2}{arXiv:2608.02745v2}.
+\bibitem{sierant} P. Sierant, Spectral geometry of nonlocal stabilizer entropy (2026), \href{https://arxiv.org/pdf/2609.13106v2}{arXiv:2609.13106v2}, 14 September 2026. In particular Lemma 1, Corollary 1, Eqs.~(38)--(43), Proposition 2 and Appendix B.4.
+\bibitem{singh} A. Singh (project initiation and direction), Computational-basis optimality of nonlocal stabilizer entropy for rank-seven spectra and two exceptional amplitudes, oo research, research note dated 26 November 2026. \href{https://research.shunyaekam.com/papers/schmidt-rank-seven.pdf}{PDF}, accessed 6 December 2026.
+\bibitem{oqp} J.-P. Bruneton, \href{https://openquantumproblems.com/p/E27}{Open Quantum Problems, E27}, accessed 6 December 2026.
+\end{thebibliography}
+\end{document}
